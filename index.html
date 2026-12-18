@@ -279,6 +279,26 @@
             .calendar-tab-label { display: none; }
             .mobile-calendar-label { display: inline; }
         }
+        @media screen and (max-width: 639px) {
+            #view-summary { padding: 8px; }
+            #summary-table { width: 100%; table-layout: fixed; }
+            #summary-table th, #summary-table td {
+                padding: 6px 2px;
+                font-size: 11px;
+                line-height: 1.2;
+                letter-spacing: normal;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+            #summary-table thead th:nth-child(1) { width: 8%; }
+            #summary-table thead th:nth-child(2) { width: 14%; }
+            #summary-table thead th:nth-child(3),
+            #summary-table thead th:nth-child(4) { width: 12%; }
+            #summary-table thead th:nth-child(5),
+            #summary-table thead th:nth-child(7) { width: 11%; }
+            #summary-table thead th:nth-child(6) { width: 14%; }
+            #summary-table thead th:nth-child(8) { width: 18%; }
+        }
     </style>
     <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 </head>
@@ -545,7 +565,7 @@
 
                 <!-- Özet Tablo -->
                 <div class="overflow-x-auto rounded-xl border border-slate-200">
-                    <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                    <table id="summary-table" class="w-full text-xs sm:text-sm text-left border-collapse">
                         <thead class="bg-[#0F172A] text-white uppercase text-[11px] tracking-wider">
                             <tr>
                                 <th class="py-3 px-3 text-center w-11">No</th>
@@ -1882,7 +1902,7 @@
 
             tfoot.innerHTML = `
                 <tr>
-                    <td colspan="2" class="py-3 px-4 text-right uppercase text-xs tracking-wider">Seçili Grup Toplamı:</td>
+                    <td colspan="2" class="py-3 px-4 text-right uppercase text-xs tracking-wider"><span class="hidden sm:inline">Seçili Grup Toplamı:</span><span class="sm:hidden">Toplam</span></td>
                     <td class="py-3 px-2.5 text-center font-mono-code text-[#1E40AF]">${totals.X}</td>
                     <td class="py-3 px-2.5 text-center font-mono-code text-[#92400E]">${totals.HALF}</td>
                     <td class="py-3 px-2.5 text-center font-mono-code text-[#991B1B]">${totals.T}</td>
