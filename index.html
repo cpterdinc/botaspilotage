@@ -279,9 +279,15 @@
             .calendar-tab-label { display: none; }
             .mobile-calendar-label { display: inline; }
         }
+        #summary-table { width: 100%; table-layout: fixed; }
+        #summary-table thead th:first-child { width: 5%; }
+        #summary-table thead th:nth-child(2) { width: 20%; }
+        #summary-table thead th, #summary-table tbody td:nth-child(2),
+        #summary-table tfoot td:first-child { white-space: normal; overflow-wrap: anywhere; }
+        #summary-table thead th:first-child, #summaryTableBody td:first-child { padding-inline: 3px; }
+        #summary-table thead th:nth-child(2), #summaryTableBody td:nth-child(2) { padding-inline: 6px; }
         @media screen and (max-width: 639px) {
             #view-summary { padding: 8px; }
-            #summary-table { width: 100%; table-layout: fixed; }
             #summary-table th, #summary-table td {
                 padding: 6px 2px;
                 font-size: 11px;
@@ -290,14 +296,16 @@
                 white-space: normal;
                 overflow-wrap: anywhere;
             }
-            #summary-table thead th:nth-child(1) { width: 8%; }
-            #summary-table thead th:nth-child(2) { width: 14%; }
+            #summary-table thead th:first-child, #summaryTableBody td:first-child,
+            #summary-table thead th:nth-child(2), #summaryTableBody td:nth-child(2) { padding-inline: 2px; }
+            #summary-table thead th:nth-child(1) { width: 7%; }
+            #summary-table thead th:nth-child(2) { width: 12%; }
             #summary-table thead th:nth-child(3),
             #summary-table thead th:nth-child(4) { width: 12%; }
             #summary-table thead th:nth-child(5),
             #summary-table thead th:nth-child(7) { width: 11%; }
             #summary-table thead th:nth-child(6) { width: 14%; }
-            #summary-table thead th:nth-child(8) { width: 18%; }
+            #summary-table thead th:nth-child(8) { width: 21%; }
         }
     </style>
     <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
