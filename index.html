@@ -1220,6 +1220,7 @@
         }
 
         function renderHolidayTab() {
+            const holidayDayLabels = ['Pazar', 'P.tesi', 'Salı', 'Çar.', 'Per.', 'Cuma', 'C.tesi'];
             document.getElementById('holidayTableBody').innerHTML = dateMetaCache
                 .filter(date => OFFICIAL_HOLIDAYS.has(date.iso))
                 .map(date => {
@@ -1227,8 +1228,8 @@
                     const duration = holiday.duration === 0.5 ? 'Yarım gün' : 'Tam gün';
                     return `
                         <tr class="odd:bg-white even:bg-slate-50">
-                            <th scope="row" class="px-4 py-3 whitespace-nowrap text-slate-900">${date.day} ${TR_MONTHS[date.month - 1].slice(0, 3)} ${date.year}</th>
-                            <td class="px-4 py-3 text-slate-600">${TR_DAYS_FULL[date.dow]}</td>
+                            <th scope="row" class="px-4 py-3 whitespace-nowrap text-slate-900">${date.day} ${TR_MONTHS[date.month - 1].slice(0, 3)}</th>
+                            <td class="px-4 py-3 text-slate-600">${holidayDayLabels[date.dow]}</td>
                             <td class="px-4 py-3 min-w-[12rem] text-slate-900">${holiday.name.replace(/Bayramı/g, 'B.')}</td>
                             <td class="px-4 py-3 whitespace-nowrap font-semibold text-slate-700">${duration}</td>
                         </tr>
