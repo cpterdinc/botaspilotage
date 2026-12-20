@@ -328,6 +328,17 @@
             #view-tugboats .boat-day-duty:empty { display: none; }
             #view-tugboats .boat-agenda { margin-top: 5px; }
         }
+        #ship-list { width: 100%; font-size: 13px; text-align: left; font-variant-numeric: tabular-nums; }
+        #ship-list th, #ship-list td { padding: 10px 12px; }
+        #ship-list th { background: #0f172a; color: white; position: sticky; top: 0; }
+        #ship-list tr:nth-child(even) { background: #f1f5f9; }
+        #ship-list td:first-child { font-weight: 700; }
+        #ship-list td:last-child:not(:nth-child(4)) { color: #92400e; }
+        @media (max-width: 540px) {
+            #ship-list { font-size: 11px; }
+            #ship-list th, #ship-list td { padding: 9px 3px; }
+            #ship-list td:first-child, #ship-list td:nth-child(5) { overflow-wrap: anywhere; }
+        }
     </style>
     <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 </head>
@@ -512,6 +523,7 @@
                     <button type="button" id="view-btn-fleet" onclick="switchView('fleet')" class="view-tab-btn mobile-secondary-tab px-3 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800"><span aria-hidden="true">🚢</span> Römorkörler</button>
                     <button type="button" id="view-btn-tug-choice" onclick="switchView('tug-choice')" class="view-tab-btn mobile-secondary-tab px-3 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800"><span aria-hidden="true">🧮</span> Röm Seçimi</button>
                     <button type="button" id="view-btn-bil-menu" onclick="switchView('bil-menu')" class="view-tab-btn px-3 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800"><span aria-hidden="true">🍽️</span> Menü</button>
+                    <button type="button" id="view-btn-ships" onclick="switchView('ships')" class="view-tab-btn mobile-secondary-tab px-3 sm:px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800"><span aria-hidden="true">⚓</span> Sık Gelen Gemiler</button>
                     <button type="button" id="mobile-more-trigger" class="mobile-control" aria-controls="schedule-tabs" aria-expanded="false" onclick="toggleMobilePanel(this)">Diğer</button>
                 </div>
 
@@ -773,6 +785,79 @@
                 </form>
                 <div id="tug-choice-result" class="mt-3 space-y-2 text-sm" aria-live="polite"></div>
             </div>
+            <section id="view-ships" class="view-panel hidden p-3 sm:p-5" aria-labelledby="view-btn-ships">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-extrabold text-slate-900">Sık Gelen Gemiler</h3>
+                    <span id="ship-count" class="text-xs font-bold text-sky-800" role="status">58 gemi</span>
+                </div>
+                <input id="ship-search" type="search" aria-label="Gemi adı veya IMO ile ara" placeholder="Gemi adı veya IMO ile ara" class="w-full border border-slate-300 rounded-lg p-3 mb-3">
+                <div class="overflow-auto rounded-lg border border-slate-200 max-h-[65vh]">
+                    <table id="ship-list" aria-label="Sık gelen gemiler">
+                        <thead><tr><th>Gemi adı</th><th>IMO</th><th>Gross</th><th>Halat</th><th>Not</th></tr></thead>
+                        <tbody>
+                        <tr><td>ADAM</td><td>9826732</td><td>64.909</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>ALATAU</td><td>9416551</td><td>61.248</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>ALFRED</td><td>9826897</td><td>64.909</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>ALTAI</td><td>9446427</td><td>61.248</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>ALYARMOUK</td><td>9356438</td><td>61.342</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>ASENA (DÖRTYOL)</td><td>9274628</td><td>26.634</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>BONITA</td><td>—</td><td>—</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>DAPHNE 1 (DÖRTYOL)</td><td>9251456</td><td>25530</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>DUGI OTOK</td><td>9334727</td><td>59.315</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>GELİBOLU  (DÖRTYOL)</td><td>9314832</td><td>23.263</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>GEMINI SUN</td><td>9343340</td><td>59.164</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>GRIMSTAD</td><td>9336402</td><td>57.657</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>ISE PRINCESS</td><td>9411185</td><td>55909</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>IDASSA</td><td>—</td><td>—</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>KIMOLOS</td><td>9791145</td><td>82.621</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>KIMOLOS (DÖRTYOL)</td><td>9405540</td><td>29.663</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>KMARIN RESOURCE</td><td>9683037</td><td>64.309</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>LILLIESAND</td><td>9336397</td><td>57.657</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>LNG PALU</td><td>9636735</td><td>103.885</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>MARAN ATLAS</td><td>9414022</td><td>57.017</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>MILOS</td><td>9746619</td><td>81630</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>NISSOS CHRISTIANA</td><td>9694658</td><td>62.914</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>NISSOS PAROS</td><td>9592290</td><td>61320</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>NISSSOS SERIFOS</td><td>9592264</td><td>61.242</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>OLIB</td><td>9334739</td><td>59.315</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>PERARL LNG</td><td>9862346</td><td>115.345</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>POLIEGOS</td><td>9746621</td><td>81630</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>PORT CAPRI</td><td>9246451</td><td>29.998</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>PROMETHEUS ENERGY</td><td>9746621</td><td>63.536</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>PROMETHEUS LIGHT</td><td>9801976</td><td>63.536</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>PROMITHEAS</td><td>9305611</td><td>66.919</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>PROPONTIS</td><td>9305623</td><td>66.919</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>RAVA</td><td>9796743</td><td>63.802</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>SAKURA PRINCESS</td><td>9358541</td><td>55.909</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>SEABLISS</td><td>9587207</td><td>81.453</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>SEACALM</td><td>9773753</td><td>60.142</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>SEACHARM</td><td>—</td><td>60.142</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>SEACROSS</td><td>9297890</td><td>84.601</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>SEAFAITH</td><td>9843209</td><td>60.435</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>SEALEO</td><td>9473066</td><td>60.205</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>SEALOYALITY</td><td>9783928</td><td>61.183</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>SEARUBY</td><td>9759795</td><td>63.758</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>SEASONG</td><td>9290438</td><td>57.162</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>SEATRIBUTE</td><td>9857468</td><td>60.435</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>SEAVELVET</td><td>9843211</td><td>60.435</td><td>—</td><td>—</td></tr>
+                        <tr><td>SEAVIGOR</td><td>9774185</td><td>81.368</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>T.SUNA (DÖRTYOL)</td><td>9652911</td><td>29.754</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>TESSALA (LNG)</td><td>9761243</td><td>112.867</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>VALFOGLIA</td><td>9417309</td><td>60.185</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>WAIKIKI</td><td>—</td><td>—</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>FLAVIN</td><td>9787912</td><td>64.555</td><td>—</td><td>—</td></tr>
+                        <tr><td>Searanger</td><td>—</td><td>63.758</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>Fairway</td><td>—</td><td>—</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>Al Agaila</td><td>—</td><td>—</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>Gamnusoro</td><td>—</td><td>—</td><td>TEL</td><td>—</td></tr>
+                        <tr><td>Delta Supreme</td><td>—</td><td>—</td><td>SOFT</td><td>—</td></tr>
+                        <tr><td>Saga</td><td>9528031</td><td>61.332</td><td>—</td><td>—</td></tr>
+                        <tr><td>Maran Hermoine</td><td>—</td><td>—</td><td>TEL</td><td>tornistan zayıf</td></tr>
+                        </tbody>
+                    </table>
+                    <p id="ship-empty" class="p-4 text-center text-sm" hidden>Gemi bulunamadı.</p>
+                </div>
+            </section>
             <div id="view-bil-menu" class="view-panel hidden p-3 sm:p-5" aria-labelledby="view-btn-bil-menu">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <h3 id="bil-menu-date" class="text-base font-extrabold text-slate-900"></h3>
@@ -1195,6 +1280,19 @@
             button.setAttribute('aria-expanded', String(expanded));
             document.getElementById(button.getAttribute('aria-controls')).classList.toggle('mobile-open', expanded);
         }
+
+        document.getElementById('ship-search').addEventListener('input', event => {
+            const normalize = value => value.toUpperCase().replaceAll('İ', 'I').trim();
+            const query = normalize(event.target.value);
+            let count = 0;
+            for (const row of document.querySelectorAll('#ship-list tbody tr')) {
+                row.hidden = !normalize(row.cells[0].textContent).includes(query)
+                    && !row.cells[1].textContent.includes(query);
+                if (!row.hidden) count++;
+            }
+            document.getElementById('ship-count').textContent = count + ' gemi';
+            document.getElementById('ship-empty').hidden = count > 0;
+        });
 
         function switchView(viewName) {
             appState.activeView = viewName;
